@@ -1,0 +1,55 @@
+name: Publish portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare site and configure Web3Forms
+        env:
+          FORM_KEY: ${{ vars.WEB3FORMS_ACCESS_KEY }}
+        run: |
+          mkdir _site
+          cp -R assets videos index.html style.css cases.css cases.js media.js site.js sw.js _site/
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from uuid import UUID
+
+          key = str(UUID(os.environ["FORM_KEY"].strip()))
+          page = Path("_site/index.html")
+          html = page.read_text()
+          field = 'name="access_key" value=""'
+          if html.count(field) != 1:
+              raise SystemExit("Expected one empty Web3Forms access key field")
+          page.write_text(html.replace(field, f'name="access_key" value="{key}"'))
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
