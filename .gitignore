@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+PLAN.md
+compare.html
+videos/kaleidos.mp4
+videos/hair-2.mp4
+assets/hair-2.jpg
+assets/45-*.webp
