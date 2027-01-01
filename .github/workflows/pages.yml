@@ -37,6 +37,7 @@ jobs:
               raise SystemExit("Expected one empty Web3Forms access key field")
           page.write_text(html.replace(field, f'name="access_key" value="{key}"'))
           PY
+          python3 build.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

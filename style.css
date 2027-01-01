@@ -255,3 +255,7 @@ h2{font-size:11vw;margin-bottom:24px}
  .send-row button{width:100%}
  .intro-email{margin-top:16px;font-size:14px}
 }
+
+/* Keep the paper and the carousel footprint independent of loading time. */
+#contact:not(.in-range) .contact-paper{background-image:none}
+.v0 #brands>.marks:empty{height:calc(24px + clamp(72px,6.8vw,94px));padding:0}

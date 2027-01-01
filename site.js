@@ -2,42 +2,28 @@ const $=s=>document.querySelector(s);
 const theme=Number(new URLSearchParams(location.search).get('v'));
 const v=[1,2,3,4,5].includes(theme)?theme:0;
 document.body.className='v'+v;
-const label='<div class="label">Warsaw, PL &nbsp; / &nbsp; EU-based</div>';
-const name='<h1>Tina <i>Wolfshtern</i></h1>';
-const role='<p class="role">Beauty & fashion UGC creator</p>';
-const tagline='<p class="tag">A makeup artist’s eye.<br>A marketer’s mindset.</p>';
-const actions='<div class="actions"><a class="solid" href="#work">Explore work ↓</a><a href="#about">About me ↗</a></div>'+
- '<a class="intro-email" href="mailto:tinawolfshtern@gmail.com"><svg aria-hidden="true" width="18" height="16" viewBox="0 0 20 16" stroke="currentColor" fill="none" stroke-width="1.5"><rect x="1" y="1" width="18" height="14" rx="2"/><path d="M2 3l8 6 8-6"/></svg>tinawolfshtern@gmail.com</a>';
-const pic=(i,big=false)=>`<img alt="${photos[i]}" src="assets/${i}-480.webp" ${big?'fetchpriority="high" srcset="assets/'+i+'-480.webp 480w, assets/'+i+'-1060.webp 1060w" sizes="(max-width: 720px) 65vw, 40vw"':''} width="480" height="640">`;
-const eye=`<svg aria-hidden="true" class="eye" viewBox="0 0 92 56" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 33Q43 -6 88 33Q44 67 4 33ZM46 4V14M26 8L30 17M66 8L62 17M9 17L16 23M83 17L76 23"/><circle cx="46" cy="32" r="13"/><path fill="currentColor" d="M46 23Q47 31 54 32Q47 33 46 41Q45 33 38 32Q45 31 46 23Z"/></svg>`;
-const signature=`<svg viewBox="0 0 184 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <path d="M5 22Q-3 15 28 10L64 5M35 9C20 37 15 57 37 32L49 20Q32 47 54 28L64 18L54 35C71 12 78 13 70 26S70 37 81 25M97 20C99 8 70 33 80 34Q85 35 97 20Q82 44 111 24M53 11L55 8M28 48Q84 34 159 43"/>
- <path d="M109 17C117 9 127 3 125 11S115 44 124 35L147 9C138 39 138 43 148 34Q165 17 172 4Q179 -1 176 9Q174 15 165 17"/>
- </svg>`;
-$('.word').innerHTML=signature+(v===4?eye:'');
-$('#hero').innerHTML=`<div class="intro">${label+name+role+tagline+actions}</div>
- <div class="collage">
- <div class="print">${pic(68,true)}
- ${v===0?`<img class="binder" src="assets/clip.webp" alt=""><div class="seal">${eye}</div>`:''}</div>
- <svg class="defs" aria-hidden="true" width="0" height="0"><filter id="paper-edge" x="-20%" y="-15%" width="140%" height="130%" color-interpolation-filters="sRGB">
- <feMorphology in="SourceAlpha" operator="dilate" radius="${[6,6,5,7,5,6][v]}" result="edge"/>
- <feGaussianBlur in="edge" stdDeviation="1.3" result="soft"/>
- <feComponentTransfer in="soft" result="shape"><feFuncA type="linear" slope="7" intercept="-2"/></feComponentTransfer>
- <feFlood flood-color="#fffdf7"/><feComposite in2="shape" operator="in"/>
- <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
- <div class="cutout"><img src="assets/tina-full.webp" width="209" height="524" alt="Tina in a white blouse and black maxi skirt"></div>
- ${v?'<img class="stars" alt="" src="assets/43-200.webp">':''}
- ${v===2?'<div class="seal">'+eye+'</div>':''}
- ${v===3?'<img class="binder" src="assets/clip.webp" alt="">':''}
- </div>`;
-if(v===1)$('.tag').innerHTML=$('.tag').innerHTML.replace('<br>',eye+'<br>');
-if(v===3)$('h1 i').insertAdjacentHTML('beforebegin',eye);
-if(v===5)$('#brands').insertAdjacentHTML('afterbegin',eye);
+const pic=(i,attr='src')=>`<img alt="${photos[i]}" ${attr}="assets/${i}-480.webp" width="480" height="640">`;
+// The default first screen is static. Only the design previews modify it.
+if(v){
+ const eye=$('.seal').innerHTML;
+ const binder=$('.binder');
+ const seal=$('.seal');
+ const collage=$('.collage');
+ if(v===2)collage.append(seal);else seal.remove();
+ if(v!==3)binder.remove();
+ $('feMorphology').setAttribute('radius',[6,6,5,7,5,6][v]);
+ collage.insertAdjacentHTML('beforeend','<img class="stars" alt="" src="assets/43-200.webp">');
+ if(v===3)collage.append(binder);
+ if(v===4)$('.word').insertAdjacentHTML('beforeend',eye);
+ if(v===1)$('.tag').innerHTML=$('.tag').innerHTML.replace('<br>',eye+'<br>');
+ if(v===3)$('h1 i').insertAdjacentHTML('beforebegin',eye);
+ if(v===5)$('#brands').insertAdjacentHTML('afterbegin',eye);
+}
 const brands=[
  ['chloe','Chloé'],['yesstyle','YesStyle'],['maxfactor','Max Factor'],['girlcult','Girlcult'],['kaleidos','Kaleidos'],
  ['calvin','Calvin Klein'],['vt','VT Cosmetics'],['medicube','Medicube'],['boss','Hugo Boss'],['temu','Temu']
 ];
-$('.marks').innerHTML=brands.map(([file,brand])=>`<div><img class="${file}" alt="${brand}" loading="lazy" src="assets/${file}.webp"></div>`).join('');
+$('.marks').innerHTML=brands.map(([file,brand])=>`<div><img class="${file}" alt="${brand}" loading="lazy" data-src="assets/${file}.webp"></div>`).join('');
 // Vary the torn edges once per card so both halves loop seamlessly.
 function tornEdge(seed){
  const points=[];
@@ -82,6 +68,7 @@ if(v===0){
  preference.addEventListener('change',accessibility);
  accessibility();
 }
+near('#brands',()=>revealImages($('#brands')));
 function clip(i){
  const w=works[i];
  return `<article class="clip"><div class="still"><button data-play="${i}" aria-label="Play ${w.title} — ${w.format}"><img ${!('IntersectionObserver' in window)?'src':'data-src'}="assets/${w.poster}.jpg" alt="" width="400" height="712"><b aria-hidden="true">▶</b></button></div><strong>${w.title}</strong><span>${w.format}</span></article>`;
@@ -116,7 +103,19 @@ function near(id,fn){
  observer.observe($(id));
 }
 
-near('#photos',()=>$('#gallery').innerHTML=[6,17,11,14,1,22,60,41].map(i=>`<button data-photo="${i}">${pic(i)}</button>`).join(''));
+$('#gallery').innerHTML=[6,17,11,14,1,22,60,41].map(i=>`<button data-photo="${i}">${pic(i,'data-src')}</button>`).join('');
+function revealImages(root){
+ for(const img of root.querySelectorAll('img[data-src]')){
+  if(img.dataset.srcset)img.srcset=img.dataset.srcset;
+  img.src=img.dataset.src;
+ }
+}
+for(const id of ['#photos','#about','#contact']){
+ near(id,()=>{
+  $(id).classList.add('in-range');
+  revealImages($(id));
+ });
+}
 const dialog=$('dialog'),viewer=$('#viewer');
 document.addEventListener('play',event=>{
  if(event.target instanceof HTMLVideoElement){
@@ -186,7 +185,15 @@ function playInline(cover,film){
  const rect=frame.getBoundingClientRect();
  if(rect.top<0||rect.bottom>innerHeight)frame.scrollIntoView({block:'center'});
 }
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.warn);
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='127.0.0.1')){
+ window.addEventListener('load',async()=>{
+  try{
+   await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+   const registration=await navigator.serviceWorker.ready;
+   registration.active.postMessage({type:'warm',hero:$('.print img').currentSrc});
+  }catch(error){console.warn(error)}
+ },{once:true});
+}
 
 const inquiry=$('#inquiry');
 const message=inquiry.elements.message;

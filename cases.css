@@ -139,3 +139,8 @@
 .case-film .case-cover,.case-film video{display:block;width:100%;height:auto;aspect-ratio:9/16}
 .case-film video{object-fit:contain;background:#151219}
 .case-film:before{z-index:1;pointer-events:none}
+
+:is(#cases,#chloe,#kaleidos):not(.in-range) :is(.case-film,.case-frames button,.fragrance-print):before{background-image:none}
+
+/* Keep the work grid below the fold while case templates initialise. */
+#cases:empty{min-height:100vh}

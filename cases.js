@@ -1,3 +1,7 @@
+function loadCase(root){
+ root.classList.add('in-range');
+ root.querySelectorAll('[data-file]').forEach(img=>img.src=img.dataset.file);
+}
 const maxFactor={
  title:'Max Factor',format:'2000 Calorie Long Lash Era Mascara',url:videoBase+'max-factor.mp4'
 };
@@ -36,7 +40,7 @@ const maxFactor={
  <div class="case-top"><h2 class="label">Case study &nbsp; / &nbsp; 01</h2><span class="label">Beauty &nbsp; · &nbsp; Product demo</span></div>
  <div class="case-layout">
  <div class="case-info">
-  <img class="case-logo" src="assets/maxfactor.webp" alt="Max Factor" width="350" height="59">
+  <img class="case-logo" data-file="assets/maxfactor.webp" alt="Max Factor" width="350" height="59">
   <h3 id="case-name"><span>2000 Calorie</span> <i>Long Lash Era</i></h3>
   <p>I used Max Factor’s lengthening mascara in Black Brown to lift and define the lashes. ${text[variant-1]}</p>
   <button class="solid watch" data-film="max-factor">Watch the film &nbsp; ↗</button>
@@ -56,7 +60,8 @@ const maxFactor={
   document.body.prepend(bar);
   document.title='Max Factor · '+variant+' / 5 · Tina Wolfshtern';
  }
- near('#cases',()=>root.querySelectorAll('[data-file]').forEach(img=>img.src=img.dataset.file));
+ near('#cases',()=>loadCase(root));
+
 })();
 
 // Case 02 — Chloé
@@ -69,13 +74,13 @@ const maxFactor={
   ['The initial','An overhead view of the bottle framed by a C made of peppercorns']
  ];
  const print=i=>`<button class="fragrance-print" data-series="${i}" aria-label="Enlarge — ${shots[i][0]}">
-  <img width="480" height="640" alt="${shots[i][1]}">
+  <img width="480" height="640" data-file="assets/cedrus-${i+1}-${i?'480':'900'}.jpg" alt="${shots[i][1]}">
   <span>${shots[i][0]}</span></button>`;
  section.innerHTML=`
  <div class="case-top"><h2 class="label">Case study &nbsp; / &nbsp; 02</h2><span class="label">Fragrance &nbsp; · &nbsp; UGC photography</span></div>
  <div class="fragrance-layout">
   <div class="case-info">
-   <img class="chloe-logo" src="assets/chloe.webp" alt="Chloé" width="350" height="112">
+   <img class="chloe-logo" data-file="assets/chloe.webp" alt="Chloé" width="350" height="112">
    <h3 id="chloe-title">Atelier des Fleurs<br><i>Cedrus de Nuit</i></h3>
    <p>How do you photograph a scent? I paired the deep blue glass with rough wood and cinnamon, then softened the scene with silver jewellery and a slant of light. For the overhead shot, I traced Chloé’s initial in peppercorns.</p>
    <button class="solid watch" data-series="0">View the series &nbsp; ↗</button>
@@ -83,9 +88,7 @@ const maxFactor={
   ${print(0)}
   <div class="fragrance-pair">${print(1)}${print(2)}</div>
  </div>`;
- near('#chloe',()=>section.querySelectorAll('.fragrance-print img').forEach((img,i)=>{
-  img.src='assets/cedrus-'+(i+1)+'-'+(i?'480':'900')+'.jpg';
- }));
+ near('#chloe',()=>loadCase(section));
  setupSeries(section,shots,i=>'assets/cedrus-'+(i+1)+'-1440.jpg');
 })();
 
@@ -130,7 +133,7 @@ const kaleidosFilm={title:'Kaleidos',format:'Four glossy lip combos',url:videoBa
  <div class="case-top"><h2 class="label">Case study &nbsp; / &nbsp; 03</h2><span class="label">Beauty &nbsp; · &nbsp; Video &amp; photography</span></div>
  <div class="case-layout">
   <div class="case-info">
-   <img class="case-logo" src="assets/kaleidos.webp" width="350" height="75" alt="Kaleidos">
+   <img class="case-logo" data-file="assets/kaleidos.webp" width="350" height="75" alt="Kaleidos">
    <h3 id="lip-title">Four glossy<br><i>lip combos</i></h3>
    <p>I kept the eye makeup soft and changed just the lips. In the film, I trace the outline with a pencil, then layer gloss over it. Four close-ups show how the same look shifts from a warm nude to a deep plum.</p>
    <button class="solid watch" data-film="kaleidos">Watch the film &nbsp; ↗</button>
@@ -143,7 +146,8 @@ const kaleidosFilm={title:'Kaleidos',format:'Four glossy lip combos',url:videoBa
    <span aria-hidden="true">▶</span><small>00:49</small>
   </button></div>
  </div>`;
- near('#kaleidos',()=>section.querySelectorAll('[data-file]').forEach(img=>img.src=img.dataset.file));
+ near('#kaleidos',()=>loadCase(section));
+
  setupSeries(section,looks,i=>'assets/lips-'+looks[i][2]+'-1086.jpg');
 })();
 
