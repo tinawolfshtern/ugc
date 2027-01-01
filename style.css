@@ -119,6 +119,7 @@ h1 .eye{width:.55em;vertical-align:top;transform:rotate(10deg);margin:.1em 0 0 .
 .v5 #brands>.eye{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:var(--bg);width:84px;padding:0 16px}
 .v5 .marks img{filter:brightness(0) saturate(100%) invert(15%) sepia(43%) saturate(3794%) hue-rotate(245deg)}
 @media(min-width:1000px){
+ .v0 #hero .cutout{left:-12%}
  .v2 #brands{display:grid;grid-template-columns:23% 74%;justify-content:space-between;align-items:center;text-align:left}
  .v2 #trust{font-size:4vw;margin:0}
  .v2 #trust i{display:block}
